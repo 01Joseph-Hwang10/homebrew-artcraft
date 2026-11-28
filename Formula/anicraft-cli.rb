@@ -9,8 +9,8 @@ class AnicraftCli < Formula
 
   # url must stay in lockstep with the upstream release — the asset name embeds
   # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/anicraft/releases/download/v0.2.1/anicraft-cli-0.2.1-macos-universal.zip"
-  sha256 "3fb12429aa306bdbb01ba1e1c5ddb69fb7c688f07d16c0e148bbe92c4c5ebb06"
+  url "https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-cli-0.3.0-macos-universal.zip"
+  sha256 "98cad0029ea455448c737bcefa0abac257dd8728fb25147d349a2af52e688607"
 
   # Per the NOTICE shipped inside the release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
