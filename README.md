@@ -43,17 +43,17 @@ mismatched build.
 | Formula | App | Latest |
 |---|---|---|
 | `figcraft-cli` | [FigCraft](https://github.com/storytold/figcraft) — interface design & prototyping | 0.18.1 |
-| `deckcraft-cli` | [DeckCraft](https://github.com/storytold/deckcraft) — presentations & slideshows | 0.19.1 |
+| `deckcraft-cli` | [DeckCraft](https://github.com/storytold/deckcraft) — presentations & slideshows | 0.20.0 |
 | `photocraft-cli` | [PhotoCraft](https://github.com/storytold/photocraft) — photo editor | 0.23.1 |
 | `pdfcraft-cli` | [PdfCraft](https://github.com/storytold/pdfcraft) — PDF reader & editor | 0.22.0 |
-| `filmcraft-cli` | [FilmCraft](https://github.com/storytold/filmcraft) — nonlinear video editor | 0.20.1 |
+| `filmcraft-cli` | [FilmCraft](https://github.com/storytold/filmcraft) — nonlinear video editor | 0.21.0 |
 | `vectorcraft-cli` | [VectorCraft](https://github.com/storytold/vectorcraft) — vector art tool | 0.24.1 |
-| `lightcraft-cli` | [LightCraft](https://github.com/storytold/lightcraft) — non-destructive photo editor | 0.21.1 |
-| `designcraft-cli` | [DesignCraft](https://github.com/storytold/designcraft) — page & layout design | 0.21.1 |
-| `effectcraft-cli` | [EffectCraft](https://github.com/storytold/effectcraft) — motion graphics & compositing | 0.25.1 |
-| `gridcraft-cli` | [GridCraft](https://github.com/storytold/gridcraft) — spreadsheet | 0.19.1 |
-| `cadcraft-cli` | [CadCraft](https://github.com/storytold/cadcraft) — CAD & drafting | 0.20.1 |
-| `soundcraft-cli` | [SoundCraft](https://github.com/storytold/soundcraft) — audio workstation | 0.20.1 |
+| `lightcraft-cli` | [LightCraft](https://github.com/storytold/lightcraft) — non-destructive photo editor | 0.22.0 |
+| `designcraft-cli` | [DesignCraft](https://github.com/storytold/designcraft) — page & layout design | 0.22.0 |
+| `effectcraft-cli` | [EffectCraft](https://github.com/storytold/effectcraft) — motion graphics & compositing | 0.26.0 |
+| `gridcraft-cli` | [GridCraft](https://github.com/storytold/gridcraft) — spreadsheet | 0.20.0 |
+| `cadcraft-cli` | [CadCraft](https://github.com/storytold/cadcraft) — CAD & drafting | 0.21.0 |
+| `soundcraft-cli` | [SoundCraft](https://github.com/storytold/soundcraft) — audio workstation | 0.21.0 |
 | `wordcraft-cli` | [WordCraft](https://github.com/storytold/wordcraft) — word processor | 0.19.1 |
 | `anicraft-cli` | [AniCraft](https://github.com/storytold/anicraft) — 2D vector animation | 0.3.0 |
 | `texturecraft-cli` | [TextureCraft](https://github.com/storytold/texturecraft) — PBR texture painting | 0.6.1 |
