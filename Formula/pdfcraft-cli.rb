@@ -9,8 +9,8 @@ class PdfcraftCli < Formula
 
   # url must stay in lockstep with the upstream release — the asset name embeds
   # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/pdfcraft/releases/download/v0.23.0/pdfcraft-cli-0.23.0-macos-universal.zip"
-  sha256 "1e520297cd49dd7f050ffda7ce013ee8627bdc849ab34f6d3447524b0772e33e"
+  url "https://github.com/storytold/pdfcraft/releases/download/v0.23.1/pdfcraft-cli-0.23.1-macos-universal.zip"
+  sha256 "f1901ffece315319002e7e90bfb3ceba514e6169b015d517f50a3dbb64806f3f"
 
   # Per the NOTICE shipped inside the release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
