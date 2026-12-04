@@ -9,8 +9,8 @@ class VectorcraftCli < Formula
 
   # url must stay in lockstep with the upstream release — the asset name embeds
   # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/vectorcraft/releases/download/v0.25.1/vectorcraft-cli-0.25.1-macos-universal.zip"
-  sha256 "64afc7dc95b101957ca21b1447ddc6bf73aa09d00260ac2099dcd818d82ccb0c"
+  url "https://github.com/storytold/vectorcraft/releases/download/v0.25.2/vectorcraft-cli-0.25.2-macos-universal.zip"
+  sha256 "8961ff1b74fe508cd115a860e48d1697167eeb8e3b8e66e477c37d09837a5607"
 
   # Per the NOTICE shipped inside the release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
