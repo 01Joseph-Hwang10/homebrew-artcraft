@@ -54,7 +54,7 @@ mismatched build.
 | `gridcraft-cli` | [GridCraft](https://github.com/storytold/gridcraft) — spreadsheet | 0.20.0 |
 | `cadcraft-cli` | [CadCraft](https://github.com/storytold/cadcraft) — CAD & drafting | 0.21.0 |
 | `soundcraft-cli` | [SoundCraft](https://github.com/storytold/soundcraft) — audio workstation | 0.21.0 |
-| `wordcraft-cli` | [WordCraft](https://github.com/storytold/wordcraft) — word processor | 0.19.1 |
+| `wordcraft-cli` | [WordCraft](https://github.com/storytold/wordcraft) — word processor | 0.20.1 |
 | `anicraft-cli` | [AniCraft](https://github.com/storytold/anicraft) — 2D vector animation | 0.3.0 |
 | `texturecraft-cli` | [TextureCraft](https://github.com/storytold/texturecraft) — PBR texture painting | 0.6.1 |
 | `materialcraft-cli` | [MaterialCraft](https://github.com/storytold/materialcraft) — PBR material design | 0.4.1 |
