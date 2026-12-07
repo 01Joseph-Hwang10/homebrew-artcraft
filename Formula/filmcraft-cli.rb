@@ -9,8 +9,8 @@ class FilmcraftCli < Formula
 
   # url must stay in lockstep with the upstream release — the asset name embeds
   # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-cli-0.21.0-macos-universal.zip"
-  sha256 "edabb29c2e2ff310e34fde6507283d2f56bda784231ac487719c2f755bfe0085"
+  url "https://github.com/storytold/filmcraft/releases/download/v0.21.1/filmcraft-cli-0.21.1-macos-universal.zip"
+  sha256 "97580c16a9ec5f45ca2748fd5d59d689317f947a4776b17a7e236401db877b75"
 
   # Per the NOTICE shipped inside the release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."

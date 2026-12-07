@@ -9,8 +9,8 @@ class PhotocraftCli < Formula
 
   # url must stay in lockstep with the upstream release — the asset name embeds
   # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/photocraft/releases/download/v0.24.1/photocraft-cli-0.24.1-macos-universal.zip"
-  sha256 "6bb23e6736f00d0afdac67db81ff234f5dc94a1da4ba537b642eb4faaacfebfe"
+  url "https://github.com/storytold/photocraft/releases/download/v0.24.3/photocraft-cli-0.24.3-macos-universal.zip"
+  sha256 "f504bf72b91905864a91510532945f9e3dbd97754181db056e7dd2ed4e52ee15"
 
   # Per the NOTICE shipped inside the release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
