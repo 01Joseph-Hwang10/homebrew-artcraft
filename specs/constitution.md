@@ -27,7 +27,9 @@ new entry in `specs/changes/`.
 
 - A formula's `version` must equal the app release version embedded in the
   release asset filename (`<app>-cli-<ver>-macos-universal.zip`), which is the
-  single source of truth. The git tag (`v<ver>`) is advisory.
+  single source of truth; the Linux tarball (`<app>-<ver>-linux-x86_64.tar.gz`,
+  no `-cli` infix) must carry the same version. The git tag (`v<ver>`) is
+  advisory.
 - If tag and asset version disagree, if the expected asset is missing, or if the
   sha256 cannot be obtained from the release's `SHA256SUMS.txt`, the script
   fails loudly for that app and leaves the existing formula untouched. It must
@@ -45,19 +47,21 @@ new entry in `specs/changes/`.
 
 ## 5. Upstream respect
 
-- Only apps that ship a `macos-universal` CLI zip are tracked. New apps are
-  added by appending to `apps.json` — never by special-casing in the generator.
+- Only apps that ship the tracked release assets for every supported platform
+  (macOS + Linux x86_64) are tracked. New apps are added by appending to
+  `apps.json` — never by special-casing in the generator.
 - Apps that stop publishing the expected asset are reported, not silently
   dropped: their last-known-good formula stays pinned until a human decides.
 
 ## 6. Scope discipline
 
-- This tap installs CLIs only. App GUIs (DMGs), Linux assets, and other
-  platforms are out of scope.
+- This tap installs CLIs only. App GUIs (DMGs) and other platforms are out of
+  scope.
 - Keep formulas minimal: binary into `bin`, docs into `doc`, and **every license
   text the upstream NOTICE requires** (LICENSE-MIT, LICENSE-APACHE, NOTICE, and
   embedded-font license texts) into `doc/licenses`. No patches, no compilation,
-  no bottle logic beyond the default.
+  no bottle logic beyond the default. Docs and license texts come from the
+  macOS asset; the Linux tarball ships the binary only.
 - The `license` DSL must reflect the NOTICE shipped inside the release asset
   (currently "MIT or Apache-2.0, at your option" → `license any_of:`). If a
   future NOTICE changes terms, that is a human-reviewed formula/template change,

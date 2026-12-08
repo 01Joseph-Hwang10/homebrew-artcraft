@@ -2,6 +2,9 @@
 
 Homebrew tap for the command-line interfaces of the [ArtCraft](https://github.com/storytold) Crafting Apps.
 
+Works on **macOS** (Apple Silicon & Intel) and **Linux** (x86_64, e.g. via
+[Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux)).
+
 Every formula tracks the app's upstream GitHub release **one-to-one**: the installed
 CLI version always matches the app release version (e.g. `deckcraft-cli` 0.11.1 comes
 from `storytold/deckcraft` tag `v0.11.1`).
@@ -70,11 +73,15 @@ latest upstream release.
   from `apps.json` + the `storytold/*` GitHub releases. Never edit by hand.
 - Versions are derived from the release **asset filename**
   (`<app>-cli-<version>-macos-universal.zip`), which is the source of truth;
-  the script fails loudly if the git tag disagrees.
+  the script fails loudly if the git tag disagrees. Formulas carry a per-platform
+  spec: `if OS.mac?` uses the macOS zip, the Linux branch uses
+  `<app>-<version>-linux-x86_64.tar.gz` (no `-cli` infix), which must carry the
+  same version.
 - Checksums are taken from each release's `SHA256SUMS.txt`.
 - License compliance: each release is dual-licensed *MIT or Apache-2.0* and
   embeds SIL OFL 1.1 fonts — the formulas redistribute all required license
-  texts into `doc/licenses` (see `specs/constitution.md`).
+  texts into `doc/licenses` from the macOS asset (the Linux tarball ships the
+  binary only) (see `specs/constitution.md`).
 - A scheduled GitHub Action regenerates formulas daily (`workflow_dispatch`
   also available); PRs are checked for drift from generator output.
 
@@ -87,12 +94,13 @@ latest upstream release.
 - The CLI binaries installed by these formulas are not covered by this
   repository's license; they keep their own upstream terms (MIT or Apache-2.0,
   plus SIL OFL 1.1 for embedded fonts), and every license text is redistributed
-  into `doc/licenses`. See [`NOTICE.md`](NOTICE.md).
+  into `doc/licenses` on macOS (the Linux tarball ships the binary only). See
+  [`NOTICE.md`](NOTICE.md).
 
 ## A note to the ArtCraft Team
 
 > **Hi ArtCraft maintainers!** This tap is an unofficial, community-maintained
-> effort to make your CLIs one-command installable on macOS:
+> effort to make your CLIs one-command installable on macOS and Linux:
 >
 > ```sh
 > brew install 01Joseph-Hwang10/artcraft/deckcraft-cli

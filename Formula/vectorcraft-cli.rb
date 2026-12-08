@@ -7,29 +7,43 @@ class VectorcraftCli < Formula
   desc "CLI for VectorCraft, the open-source vector art tool"
   homepage "https://github.com/storytold/vectorcraft"
 
-  # url must stay in lockstep with the upstream release — the asset name embeds
-  # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-cli-0.26.0-macos-universal.zip"
-  sha256 "10a773d0fe76f002b8636823c1a4b1018235e650273530e0c2fe3c782de72b0e"
+  # URLs must stay in lockstep with the upstream release — the asset names
+  # embed the version (the tag is verified against it by script/update.py),
+  # which Homebrew then infers for the formula version.
+  # The macOS asset name is the version source of truth; the Linux tarball
+  # (<app>-<version>-linux-x86_64.tar.gz, no -cli infix) must carry the same
+  # version or the generator fails closed.
+  # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
+  # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
+  if OS.mac?
+    url "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-cli-0.26.0-macos-universal.zip"
+    sha256 "10a773d0fe76f002b8636823c1a4b1018235e650273530e0c2fe3c782de72b0e"
+  else
+    url "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-x86_64.tar.gz"
+    sha256 "46af105429dbf799e1150123ed19e40c546ecfe2a77a9b790a29b7438ce48691"
+  end
 
-  # Per the NOTICE shipped inside the release asset:
+  # Per the NOTICE shipped inside the macOS release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
   license any_of: ["MIT", "Apache-2.0"]
 
-  depends_on :macos
-
   def install
-    # Homebrew's zip unpack strategy strips the single top-level versioned
-    # directory, so the payload sits directly in the buildpath.
+    # Homebrew's zip and tar unpack strategies strip the single top-level
+    # versioned directory, so the payload sits directly in the buildpath on
+    # both platforms.
     bin.install "vectorcraft-cli"
-    doc.install "README.md"
-    # License compliance: ship every license text the asset carries (the exact
-    # set varies slightly between apps; NOTICE and a licenses/ dir are optional).
-    ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"].each do |license_file|
-      (doc/"licenses").install license_file if File.exist?(license_file)
+    # The Linux tarball ships the binary only; docs and license texts come
+    # with the macOS zip.
+    if OS.mac?
+      doc.install "README.md"
+      # License compliance: ship every license text the asset carries (the exact
+      # set varies slightly between apps; NOTICE and a licenses/ dir are optional).
+      ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"].each do |license_file|
+        (doc/"licenses").install license_file if File.exist?(license_file)
+      end
+      (doc/"licenses/fonts").install Dir["OFL-*.txt"]
+      (doc/"licenses/fonts").install Dir["licenses/*"] if Dir.exist?("licenses")
     end
-    (doc/"licenses/fonts").install Dir["OFL-*.txt"]
-    (doc/"licenses/fonts").install Dir["licenses/*"] if Dir.exist?("licenses")
   end
 
   test do

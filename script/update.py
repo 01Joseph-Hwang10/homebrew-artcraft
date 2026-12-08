@@ -36,7 +36,10 @@ README_SECTION_RE = re.compile(
 )
 
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+# The macOS zip is the version source of truth (constitution §3); Linux tarballs
+# drop the -cli infix and must carry the same version.
 ASSET_RE_TMPL = r"^{app}-cli-(.+)-macos-universal\.zip$"
+LINUX_ASSET_TMPL = "{app}-{version}-linux-x86_64.tar.gz"
 
 # Transient upstream failures (e.g. release CDN 504s) are retried instead of
 # failing the whole run; see fetch_with_retries.
@@ -54,29 +57,43 @@ class {class_name} < Formula
   desc "{desc}"
   homepage "https://github.com/{org}/{app}"
 
-  # url must stay in lockstep with the upstream release — the asset name embeds
-  # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/{org}/{app}/releases/download/v{version}/{app}-cli-{version}-macos-universal.zip"
-  sha256 "{sha256}"
+  # URLs must stay in lockstep with the upstream release — the asset names
+  # embed the version (the tag is verified against it by script/update.py),
+  # which Homebrew then infers for the formula version.
+  # The macOS asset name is the version source of truth; the Linux tarball
+  # (<app>-<version>-linux-x86_64.tar.gz, no -cli infix) must carry the same
+  # version or the generator fails closed.
+  # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
+  # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
+  if OS.mac?
+    url "https://github.com/{org}/{app}/releases/download/v{version}/{app}-cli-{version}-macos-universal.zip"
+    sha256 "{sha256}"
+  else
+    url "https://github.com/{org}/{app}/releases/download/v{version}/{app}-{version}-linux-x86_64.tar.gz"
+    sha256 "{linux_sha256}"
+  end
 
-  # Per the NOTICE shipped inside the release asset:
+  # Per the NOTICE shipped inside the macOS release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
   license any_of: ["MIT", "Apache-2.0"]
 
-  depends_on :macos
-
   def install
-    # Homebrew's zip unpack strategy strips the single top-level versioned
-    # directory, so the payload sits directly in the buildpath.
+    # Homebrew's zip and tar unpack strategies strip the single top-level
+    # versioned directory, so the payload sits directly in the buildpath on
+    # both platforms.
     bin.install "{app}-cli"
-    doc.install "README.md"
-    # License compliance: ship every license text the asset carries (the exact
-    # set varies slightly between apps; NOTICE and a licenses/ dir are optional).
-    ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"].each do |license_file|
-      (doc/"licenses").install license_file if File.exist?(license_file)
+    # The Linux tarball ships the binary only; docs and license texts come
+    # with the macOS zip.
+    if OS.mac?
+      doc.install "README.md"
+      # License compliance: ship every license text the asset carries (the exact
+      # set varies slightly between apps; NOTICE and a licenses/ dir are optional).
+      ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"].each do |license_file|
+        (doc/"licenses").install license_file if File.exist?(license_file)
+      end
+      (doc/"licenses/fonts").install Dir["OFL-*.txt"]
+      (doc/"licenses/fonts").install Dir["licenses/*"] if Dir.exist?("licenses")
     end
-    (doc/"licenses/fonts").install Dir["OFL-*.txt"]
-    (doc/"licenses/fonts").install Dir["licenses/*"] if Dir.exist?("licenses")
   end
 
   test do
@@ -148,8 +165,23 @@ def class_name_for(app: str) -> str:
     return "".join(part.capitalize() for part in f"{app}-cli".split("-"))
 
 
+def sha256_from_sums(sums_text: str, filename: str, app: str, tag: str) -> str:
+    """Look up one filename's sha256 in a SHA256SUMS.txt body, fail-closed."""
+    for line in sums_text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        digest, _, name = line.partition("  ")
+        if name.strip() == filename:
+            digest = digest.strip()
+            if not re.fullmatch(r"[0-9a-f]{64}", digest):
+                fail(f"{app}: invalid sha256 for '{filename}' in SHA256SUMS.txt")
+            return digest
+    fail(f"{app}: no sha256 for '{filename}' in release {tag}'s SHA256SUMS.txt")
+
+
 def fetch_release(app: str, org: str) -> dict:
-    """Return {version, sha256} for the app's latest release, fail-closed."""
+    """Return {version, sha256, linux_sha256} for the app's latest release, fail-closed."""
     release = gh_api(f"repos/{org}/{app}/releases/latest")
     tag = release.get("tag_name", "")
     assets = release.get("assets", [])
@@ -174,21 +206,19 @@ def fetch_release(app: str, org: str) -> dict:
     if not sums_url:
         fail(f"{app}: release {tag} has no SHA256SUMS.txt")
 
-    expected_name = f"{app}-cli-{version}-macos-universal.zip"
-    sha256 = None
-    for line in download_text(sums_url).splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        digest, _, filename = line.partition("  ")
-        if filename.strip() == expected_name:
-            sha256 = digest.strip()
-            break
-    if not sha256 or not re.fullmatch(r"[0-9a-f]{64}", sha256):
-        fail(f"{app}: no valid sha256 for '{expected_name}' in SHA256SUMS.txt")
+    sums_text = download_text(sums_url)
+
+    macos_name = f"{app}-cli-{version}-macos-universal.zip"
+    linux_name = LINUX_ASSET_TMPL.format(app=app, version=version)
+    linux_assets = [a for a in assets if a.get("name") == linux_name]
+    if not linux_assets:
+        fail(f"{app}: release {tag} has no '{linux_name}' asset for the macOS version {version}")
+    sha256 = sha256_from_sums(sums_text, macos_name, app, tag)
+    linux_sha256 = sha256_from_sums(sums_text, linux_name, app, tag)
 
     return {"app": app, "org": org, "version": version, "sha256": sha256,
-            "tag": tag, "asset": expected_name}
+            "linux_sha256": linux_sha256, "tag": tag, "asset": macos_name,
+            "linux_asset": linux_name}
 
 
 def render_formula(info: dict, desc: str) -> str:
@@ -199,6 +229,7 @@ def render_formula(info: dict, desc: str) -> str:
         app=info["app"],
         version=info["version"],
         sha256=info["sha256"],
+        linux_sha256=info["linux_sha256"],
     )
 
 

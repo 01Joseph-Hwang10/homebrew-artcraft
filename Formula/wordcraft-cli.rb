@@ -7,29 +7,43 @@ class WordcraftCli < Formula
   desc "CLI for WordCraft, the open-source word processor"
   homepage "https://github.com/storytold/wordcraft"
 
-  # url must stay in lockstep with the upstream release — the asset name embeds
-  # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-cli-0.21.0-macos-universal.zip"
-  sha256 "10affbdc798ba17bd5d136422ac94d460fe006fa738412f2d0fcc76b387dcfd0"
+  # URLs must stay in lockstep with the upstream release — the asset names
+  # embed the version (the tag is verified against it by script/update.py),
+  # which Homebrew then infers for the formula version.
+  # The macOS asset name is the version source of truth; the Linux tarball
+  # (<app>-<version>-linux-x86_64.tar.gz, no -cli infix) must carry the same
+  # version or the generator fails closed.
+  # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
+  # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
+  if OS.mac?
+    url "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-cli-0.21.0-macos-universal.zip"
+    sha256 "10affbdc798ba17bd5d136422ac94d460fe006fa738412f2d0fcc76b387dcfd0"
+  else
+    url "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-linux-x86_64.tar.gz"
+    sha256 "c2528a92a18eed37bd19439323cf86fb67d05088b5c9ef925a5105c2e9b5dde7"
+  end
 
-  # Per the NOTICE shipped inside the release asset:
+  # Per the NOTICE shipped inside the macOS release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
   license any_of: ["MIT", "Apache-2.0"]
 
-  depends_on :macos
-
   def install
-    # Homebrew's zip unpack strategy strips the single top-level versioned
-    # directory, so the payload sits directly in the buildpath.
+    # Homebrew's zip and tar unpack strategies strip the single top-level
+    # versioned directory, so the payload sits directly in the buildpath on
+    # both platforms.
     bin.install "wordcraft-cli"
-    doc.install "README.md"
-    # License compliance: ship every license text the asset carries (the exact
-    # set varies slightly between apps; NOTICE and a licenses/ dir are optional).
-    ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"].each do |license_file|
-      (doc/"licenses").install license_file if File.exist?(license_file)
+    # The Linux tarball ships the binary only; docs and license texts come
+    # with the macOS zip.
+    if OS.mac?
+      doc.install "README.md"
+      # License compliance: ship every license text the asset carries (the exact
+      # set varies slightly between apps; NOTICE and a licenses/ dir are optional).
+      ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"].each do |license_file|
+        (doc/"licenses").install license_file if File.exist?(license_file)
+      end
+      (doc/"licenses/fonts").install Dir["OFL-*.txt"]
+      (doc/"licenses/fonts").install Dir["licenses/*"] if Dir.exist?("licenses")
     end
-    (doc/"licenses/fonts").install Dir["OFL-*.txt"]
-    (doc/"licenses/fonts").install Dir["licenses/*"] if Dir.exist?("licenses")
   end
 
   test do

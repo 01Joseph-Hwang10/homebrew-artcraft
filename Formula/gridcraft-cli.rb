@@ -7,29 +7,43 @@ class GridcraftCli < Formula
   desc "CLI for GridCraft, the open-source spreadsheet app"
   homepage "https://github.com/storytold/gridcraft"
 
-  # url must stay in lockstep with the upstream release — the asset name embeds
-  # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-cli-0.20.0-macos-universal.zip"
-  sha256 "bc35bdc767ee4e058688d4c96b70946163bfb2ed5aea009af6d9521d2b14f9cd"
+  # URLs must stay in lockstep with the upstream release — the asset names
+  # embed the version (the tag is verified against it by script/update.py),
+  # which Homebrew then infers for the formula version.
+  # The macOS asset name is the version source of truth; the Linux tarball
+  # (<app>-<version>-linux-x86_64.tar.gz, no -cli infix) must carry the same
+  # version or the generator fails closed.
+  # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
+  # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
+  if OS.mac?
+    url "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-cli-0.20.0-macos-universal.zip"
+    sha256 "bc35bdc767ee4e058688d4c96b70946163bfb2ed5aea009af6d9521d2b14f9cd"
+  else
+    url "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.tar.gz"
+    sha256 "c990bb81168d50382ac5194b09cb93db4cd37a21ccd517c190f5557f57233165"
+  end
 
-  # Per the NOTICE shipped inside the release asset:
+  # Per the NOTICE shipped inside the macOS release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
   license any_of: ["MIT", "Apache-2.0"]
 
-  depends_on :macos
-
   def install
-    # Homebrew's zip unpack strategy strips the single top-level versioned
-    # directory, so the payload sits directly in the buildpath.
+    # Homebrew's zip and tar unpack strategies strip the single top-level
+    # versioned directory, so the payload sits directly in the buildpath on
+    # both platforms.
     bin.install "gridcraft-cli"
-    doc.install "README.md"
-    # License compliance: ship every license text the asset carries (the exact
-    # set varies slightly between apps; NOTICE and a licenses/ dir are optional).
-    ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"].each do |license_file|
-      (doc/"licenses").install license_file if File.exist?(license_file)
+    # The Linux tarball ships the binary only; docs and license texts come
+    # with the macOS zip.
+    if OS.mac?
+      doc.install "README.md"
+      # License compliance: ship every license text the asset carries (the exact
+      # set varies slightly between apps; NOTICE and a licenses/ dir are optional).
+      ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"].each do |license_file|
+        (doc/"licenses").install license_file if File.exist?(license_file)
+      end
+      (doc/"licenses/fonts").install Dir["OFL-*.txt"]
+      (doc/"licenses/fonts").install Dir["licenses/*"] if Dir.exist?("licenses")
     end
-    (doc/"licenses/fonts").install Dir["OFL-*.txt"]
-    (doc/"licenses/fonts").install Dir["licenses/*"] if Dir.exist?("licenses")
   end
 
   test do
