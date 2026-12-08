@@ -56,7 +56,7 @@ mismatched build.
 | `soundcraft-cli` | [SoundCraft](https://github.com/storytold/soundcraft) — audio workstation | 0.21.0 |
 | `wordcraft-cli` | [WordCraft](https://github.com/storytold/wordcraft) — word processor | 0.20.2 |
 | `anicraft-cli` | [AniCraft](https://github.com/storytold/anicraft) — 2D vector animation | 0.3.0 |
-| `texturecraft-cli` | [TextureCraft](https://github.com/storytold/texturecraft) — PBR texture painting | 0.7.1 |
+| `texturecraft-cli` | [TextureCraft](https://github.com/storytold/texturecraft) — PBR texture painting | 0.7.2 |
 | `materialcraft-cli` | [MaterialCraft](https://github.com/storytold/materialcraft) — PBR material design | 0.5.0 |
 | `craft-anything-cli` | [Craft Anything](https://github.com/storytold/craft-anything) — understand & rebuild software | 0.6.1 |
 <!-- generated:available-clis:end -->

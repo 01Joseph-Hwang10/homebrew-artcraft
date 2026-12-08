@@ -9,8 +9,8 @@ class TexturecraftCli < Formula
 
   # url must stay in lockstep with the upstream release — the asset name embeds
   # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/texturecraft/releases/download/v0.7.1/texturecraft-cli-0.7.1-macos-universal.zip"
-  sha256 "5a38a19576c0c99f09833ef16da570def8ea62331c6985612e6b2f3997d1f685"
+  url "https://github.com/storytold/texturecraft/releases/download/v0.7.2/texturecraft-cli-0.7.2-macos-universal.zip"
+  sha256 "c838e1437bb0a0d6ff9b8842afe08d6fcdf8f99787654e4b9fd4a9761a637a6c"
 
   # Per the NOTICE shipped inside the release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
