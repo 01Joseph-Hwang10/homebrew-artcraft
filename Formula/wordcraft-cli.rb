@@ -9,8 +9,8 @@ class WordcraftCli < Formula
 
   # url must stay in lockstep with the upstream release — the asset name embeds
   # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/wordcraft/releases/download/v0.20.2/wordcraft-cli-0.20.2-macos-universal.zip"
-  sha256 "fe1eb0b997a12a5d21b9c5b1d8f67254ef26345026ca778d6f15b28279368977"
+  url "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-cli-0.21.0-macos-universal.zip"
+  sha256 "10affbdc798ba17bd5d136422ac94d460fe006fa738412f2d0fcc76b387dcfd0"
 
   # Per the NOTICE shipped inside the release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."

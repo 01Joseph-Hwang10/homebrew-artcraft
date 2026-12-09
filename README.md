@@ -44,7 +44,7 @@ mismatched build.
 |---|---|---|
 | `figcraft-cli` | [FigCraft](https://github.com/storytold/figcraft) — interface design & prototyping | 0.20.0 |
 | `deckcraft-cli` | [DeckCraft](https://github.com/storytold/deckcraft) — presentations & slideshows | 0.20.0 |
-| `photocraft-cli` | [PhotoCraft](https://github.com/storytold/photocraft) — photo editor | 0.24.3 |
+| `photocraft-cli` | [PhotoCraft](https://github.com/storytold/photocraft) — photo editor | 0.24.4 |
 | `pdfcraft-cli` | [PdfCraft](https://github.com/storytold/pdfcraft) — PDF reader & editor | 0.23.2 |
 | `filmcraft-cli` | [FilmCraft](https://github.com/storytold/filmcraft) — nonlinear video editor | 0.21.1 |
 | `vectorcraft-cli` | [VectorCraft](https://github.com/storytold/vectorcraft) — vector art tool | 0.25.3 |
@@ -54,11 +54,11 @@ mismatched build.
 | `gridcraft-cli` | [GridCraft](https://github.com/storytold/gridcraft) — spreadsheet | 0.20.0 |
 | `cadcraft-cli` | [CadCraft](https://github.com/storytold/cadcraft) — CAD & drafting | 0.21.0 |
 | `soundcraft-cli` | [SoundCraft](https://github.com/storytold/soundcraft) — audio workstation | 0.21.0 |
-| `wordcraft-cli` | [WordCraft](https://github.com/storytold/wordcraft) — word processor | 0.20.2 |
+| `wordcraft-cli` | [WordCraft](https://github.com/storytold/wordcraft) — word processor | 0.21.0 |
 | `anicraft-cli` | [AniCraft](https://github.com/storytold/anicraft) — 2D vector animation | 0.3.0 |
 | `texturecraft-cli` | [TextureCraft](https://github.com/storytold/texturecraft) — PBR texture painting | 0.7.2 |
 | `materialcraft-cli` | [MaterialCraft](https://github.com/storytold/materialcraft) — PBR material design | 0.5.0 |
-| `craft-anything-cli` | [Craft Anything](https://github.com/storytold/craft-anything) — understand & rebuild software | 0.6.1 |
+| `craft-anything-cli` | [Craft Anything](https://github.com/storytold/craft-anything) — understand & rebuild software | 0.7.0 |
 <!-- generated:available-clis:end -->
 
 Verify: `figcraft-cli --version` prints the installed version, matching the
