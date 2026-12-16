@@ -42,7 +42,7 @@ mismatched build.
 <!-- generated:available-clis:start -->
 | Formula | App | Latest |
 |---|---|---|
-| `figcraft-cli` | [FigCraft](https://github.com/storytold/figcraft) — interface design & prototyping | 0.20.0 |
+| `figcraft-cli` | [FigCraft](https://github.com/storytold/figcraft) — interface design & prototyping | 0.21.0 |
 | `deckcraft-cli` | [DeckCraft](https://github.com/storytold/deckcraft) — presentations & slideshows | 0.20.0 |
 | `photocraft-cli` | [PhotoCraft](https://github.com/storytold/photocraft) — photo editor | 0.24.6 |
 | `pdfcraft-cli` | [PdfCraft](https://github.com/storytold/pdfcraft) — PDF reader & editor | 0.23.2 |
