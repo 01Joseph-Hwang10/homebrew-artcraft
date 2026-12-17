@@ -9,8 +9,8 @@ class CadcraftCli < Formula
 
   # url must stay in lockstep with the upstream release — the asset name embeds
   # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-cli-0.21.0-macos-universal.zip"
-  sha256 "18419d96cc384c04c1939c35e3e73fd1958f195440a36d67004469122ff4b202"
+  url "https://github.com/storytold/cadcraft/releases/download/v0.22.1/cadcraft-cli-0.22.1-macos-universal.zip"
+  sha256 "30d12d48a84a1551c99e2b67d4ab0bcd45c612ffc29da9e4e70206cdf4cdba29"
 
   # Per the NOTICE shipped inside the release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
