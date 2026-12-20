@@ -60,8 +60,9 @@ new entry in `specs/changes/`.
 - Keep formulas minimal: binary into `bin`, docs into `doc`, and **every license
   text the upstream NOTICE requires** (LICENSE-MIT, LICENSE-APACHE, NOTICE, and
   embedded-font license texts) into `doc/licenses`. No patches, no compilation,
-  no bottle logic beyond the default. Docs and license texts come from the
-  macOS asset; the Linux tarball ships the binary only.
+  no bottle logic beyond the default. Docs and license texts come from the macOS
+  asset; Linux tarballs carry them under `share/doc/<app>/` when present, and
+  the Linux install mirrors that payload into the same `doc/` layout.
 - The `license` DSL must reflect the NOTICE shipped inside the release asset
   (currently "MIT or Apache-2.0, at your option" → `license any_of:`). If a
   future NOTICE changes terms, that is a human-reviewed formula/template change,

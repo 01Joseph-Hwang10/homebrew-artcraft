@@ -28,13 +28,12 @@ class LightcraftCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   def install
-    # Homebrew's zip and tar unpack strategies strip the single top-level
-    # versioned directory, so the payload sits directly in the buildpath on
-    # both platforms.
-    bin.install "lightcraft-cli"
-    # The Linux tarball ships the binary only; docs and license texts come
-    # with the macOS zip.
+    # Homebrew stages archives by chdir-ing into the single top-level versioned
+    # directory (it is NOT flattened), so the paths below are relative to that
+    # directory's contents.
     if OS.mac?
+      # The macOS zip carries the binary, docs and license texts at its root.
+      bin.install "lightcraft-cli"
       doc.install "README.md"
       # License compliance: ship every license text the asset carries (the exact
       # set varies slightly between apps; NOTICE and a licenses/ dir are optional).
@@ -43,6 +42,28 @@ class LightcraftCli < Formula
       end
       (doc/"licenses/fonts").install Dir["OFL-*.txt"]
       (doc/"licenses/fonts").install Dir["licenses/*"] if Dir.exist?("licenses")
+    else
+      # The Linux tarball nests the CLI under bin/ and ships optional share/
+      # payload whose exact layout varies per app (man pages, shell completions,
+      # docs/license texts under share/doc/<app>/). Install whatever exists,
+      # mirroring the macOS keg layout for docs and license texts.
+      bin.install "bin/lightcraft-cli"
+      man_pages = Dir["share/man/man1/*.1"]
+      man1.install man_pages unless man_pages.empty?
+      completions = Dir["share/bash-completion/completions/*"]
+      bash_completion.install completions unless completions.empty?
+      doc_root = "share/doc/lightcraft"
+      doc.install "#{doc_root}/README.md" if File.exist?("#{doc_root}/README.md")
+      ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"].each do |license_file|
+        (doc/"licenses").install "#{doc_root}/#{license_file}" if File.exist?("#{doc_root}/#{license_file}")
+      end
+      fonts = Dir["#{doc_root}/OFL-*.txt"]
+      (doc/"licenses/fonts").install fonts unless fonts.empty?
+      (doc/"licenses/fonts").install Dir["#{doc_root}/licenses/*"] if Dir.exist?("#{doc_root}/licenses")
+      (doc/"licenses").install "#{doc_root}/ATTRIBUTION.md" if File.exist?("#{doc_root}/ATTRIBUTION.md")
+      # Never install the `<app>-portable` marker at the tarball root: it would
+      # switch the CLI into portable mode, storing settings inside the keg
+      # instead of ~/.config/<app> (upstream ADR 0094).
     end
   end
 
