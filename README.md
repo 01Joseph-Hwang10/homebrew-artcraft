@@ -49,7 +49,7 @@ mismatched build.
 | `filmcraft-cli` | [FilmCraft](https://github.com/storytold/filmcraft) — nonlinear video editor | 0.21.1 |
 | `vectorcraft-cli` | [VectorCraft](https://github.com/storytold/vectorcraft) — vector art tool | 0.26.0 |
 | `lightcraft-cli` | [LightCraft](https://github.com/storytold/lightcraft) — non-destructive photo editor | 0.23.0 |
-| `designcraft-cli` | [DesignCraft](https://github.com/storytold/designcraft) — page & layout design | 0.22.0 |
+| `designcraft-cli` | [DesignCraft](https://github.com/storytold/designcraft) — page & layout design | 0.23.0 |
 | `effectcraft-cli` | [EffectCraft](https://github.com/storytold/effectcraft) — motion graphics & compositing | 0.26.0 |
 | `gridcraft-cli` | [GridCraft](https://github.com/storytold/gridcraft) — spreadsheet | 0.20.0 |
 | `cadcraft-cli` | [CadCraft](https://github.com/storytold/cadcraft) — CAD & drafting | 0.22.1 |

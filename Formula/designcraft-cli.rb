@@ -9,8 +9,8 @@ class DesigncraftCli < Formula
 
   # url must stay in lockstep with the upstream release — the asset name embeds
   # the version (the tag is verified against it by script/update.py).
-  url "https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-cli-0.22.0-macos-universal.zip"
-  sha256 "f960151bfabac87b6aa413a7ebe92722127db3c9ce2d02b2b6353627ef0e5680"
+  url "https://github.com/storytold/designcraft/releases/download/v0.23.0/designcraft-cli-0.23.0-macos-universal.zip"
+  sha256 "c8ebd8a51514d32f5947359c9b7acd9d00832525d7448b7ecedddab7d009cabf"
 
   # Per the NOTICE shipped inside the release asset:
   # "Licensed under the MIT License or the Apache License, Version 2.0, at your option."
