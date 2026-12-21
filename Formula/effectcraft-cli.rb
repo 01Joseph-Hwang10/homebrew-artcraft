@@ -16,11 +16,11 @@ class EffectcraftCli < Formula
   # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
   # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
   if OS.mac?
-    url "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-cli-0.26.0-macos-universal.zip"
-    sha256 "07bab56824ada3801cefee396beb901b275196fcbe9da80dc967744dc1703a90"
+    url "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-cli-0.27.0-macos-universal.zip"
+    sha256 "b09123f6c7e2e2a1fcc43ce07b43ea93b2a79948e531b61f0f531d587a1c49d6"
   else
-    url "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-x86_64.tar.gz"
-    sha256 "d176035efd5abb0a8b55e387504aa9cf71d00b4fbd562d20f68fadf6fec73757"
+    url "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-x86_64.tar.gz"
+    sha256 "dc9374a70cc151a4a00ceea2dbfa0e90181c6fa89d74d111890794a62c0cb285"
   end
 
   # Per the NOTICE shipped inside the macOS release asset:
