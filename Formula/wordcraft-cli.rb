@@ -16,11 +16,11 @@ class WordcraftCli < Formula
   # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
   # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
   if OS.mac?
-    url "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-cli-0.21.0-macos-universal.zip"
-    sha256 "10affbdc798ba17bd5d136422ac94d460fe006fa738412f2d0fcc76b387dcfd0"
+    url "https://github.com/storytold/wordcraft/releases/download/v0.22.0/wordcraft-cli-0.22.0-macos-universal.zip"
+    sha256 "931a40ef3999a34d699b1cc0c8aa84b5458c7a0d11c08d15d9273febdda62d46"
   else
-    url "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-linux-x86_64.tar.gz"
-    sha256 "c2528a92a18eed37bd19439323cf86fb67d05088b5c9ef925a5105c2e9b5dde7"
+    url "https://github.com/storytold/wordcraft/releases/download/v0.22.0/wordcraft-0.22.0-linux-x86_64.tar.gz"
+    sha256 "44e619c10939af38dc94b10a5092f3d427899b1dafad6119a5b82aea800d6293"
   end
 
   # Per the NOTICE shipped inside the macOS release asset:
