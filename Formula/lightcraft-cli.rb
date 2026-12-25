@@ -16,11 +16,11 @@ class LightcraftCli < Formula
   # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
   # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
   if OS.mac?
-    url "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-cli-0.23.0-macos-universal.zip"
-    sha256 "bfbc70891314a1f6486d23c1e2f0264d3b6b294cd0531041be4097fadc76b0ba"
+    url "https://github.com/storytold/lightcraft/releases/download/v0.24.0/lightcraft-cli-0.24.0-macos-universal.zip"
+    sha256 "86146f61052007796b433d8e8e06a5de44379bbfa70c9699af7afe283fcfad53"
   else
-    url "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-x86_64.tar.gz"
-    sha256 "228e148d98f8efc39ff762b5266d44aea65a302778018f871b617c5ce017f16b"
+    url "https://github.com/storytold/lightcraft/releases/download/v0.24.0/lightcraft-0.24.0-linux-x86_64.tar.gz"
+    sha256 "d350154b80d9f28b03f3f7df3d3d252c425a5934005fcee23aed6d1609739f87"
   end
 
   # Per the NOTICE shipped inside the macOS release asset:
