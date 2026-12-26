@@ -16,11 +16,11 @@ class DeckcraftCli < Formula
   # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
   # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
   if OS.mac?
-    url "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-cli-0.20.0-macos-universal.zip"
-    sha256 "bf4bbf5e44cc6f764c6ef8b6c1aad1479e7ea10871177b0aee752aeeec567dc0"
+    url "https://github.com/storytold/deckcraft/releases/download/v0.21.0/deckcraft-cli-0.21.0-macos-universal.zip"
+    sha256 "a757ee8e2c6abbe29ceff53d4b2945511dd8a2bb27c3772d4602fab63fb082a3"
   else
-    url "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.tar.gz"
-    sha256 "3ba276cb994b598aa20dfc3d32aaa39a025deeac59aeaba2c55c120b07d920c8"
+    url "https://github.com/storytold/deckcraft/releases/download/v0.21.0/deckcraft-0.21.0-linux-x86_64.tar.gz"
+    sha256 "d2a1687892d614aa22e727b9b90d459ce563fc2709c7a3f47462cf70e164a65e"
   end
 
   # Per the NOTICE shipped inside the macOS release asset:
