@@ -16,11 +16,11 @@ class AnicraftCli < Formula
   # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
   # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
   if OS.mac?
-    url "https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-cli-0.3.0-macos-universal.zip"
-    sha256 "98cad0029ea455448c737bcefa0abac257dd8728fb25147d349a2af52e688607"
+    url "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-cli-0.4.0-macos-universal.zip"
+    sha256 "b1fa0c2f0d36906f1b70db19fd8fe485987c9fdd4cfdbb2848cec9a5cfeaa8f9"
   else
-    url "https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-x86_64.tar.gz"
-    sha256 "c83b78c1293bf37920aefe8bdca4443cf1d53fec450499872fc7fe5243eb114d"
+    url "https://github.com/storytold/anicraft/releases/download/v0.4.0/anicraft-0.4.0-linux-x86_64.tar.gz"
+    sha256 "6a52dcea6c424e83358e5d116d1f7a8abfaa8e0a10355dd36e478f97fc484f29"
   end
 
   # Per the NOTICE shipped inside the macOS release asset:
