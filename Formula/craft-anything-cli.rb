@@ -16,11 +16,11 @@ class CraftAnythingCli < Formula
   # Platform-conditional specs use plain `if OS.mac?` — the on_macos/on_linux
   # DSL blocks may not contain url/sha256 per Homebrew's formula style audit.
   if OS.mac?
-    url "https://github.com/storytold/craft-anything/releases/download/v0.7.0/craft-anything-cli-0.7.0-macos-universal.zip"
-    sha256 "e1d3e13ac019096f48650b08870e8b35d2cfc5db829a83b5fbfaefa47a48f2eb"
+    url "https://github.com/storytold/craft-anything/releases/download/v0.8.0/craft-anything-cli-0.8.0-macos-universal.zip"
+    sha256 "7b66e35d9d2fa861239c95eaa59f9e7ab68f7c5ee188d6812e427d06ad9d91c1"
   else
-    url "https://github.com/storytold/craft-anything/releases/download/v0.7.0/craft-anything-0.7.0-linux-x86_64.tar.gz"
-    sha256 "841e9967166df83413f03642c367716fd3f0f0175d5b3dc8617d5e79502b9df5"
+    url "https://github.com/storytold/craft-anything/releases/download/v0.8.0/craft-anything-0.8.0-linux-x86_64.tar.gz"
+    sha256 "88dee8e77ecc57283ca218fc2ae77a740c4517f6269ee60f566432038d7efe99"
   end
 
   # Per the NOTICE shipped inside the macOS release asset:
